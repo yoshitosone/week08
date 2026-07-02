@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>架空のチームメンバー一覧ページ</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-yellow-400">
+    <h1 class="text-3xl font-bold text-center my-8">W杯ブラジル戦スターティングメンバー</h1>
+    <div id="memberList" class="grid grid-cols-3 sm:grid-cols-2 gap-4"></div>
+    
+    <div class="justify-center mx-auto block text-center mt-4">
+        <button id="all" class="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded mt-4">
+            全員を表示
+        </button>
+        <button id="forwards" class="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded mt-4">
+            FW/MFを表示
+        </button>
+        <button id="defenders" class="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded mt-4">
+            DFを表示
+        </button>
+        <button id="goalkeeper" class="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded mt-4">
+            GKを表示
+        </button>
+
+<script>
+    const members = [
+        { name: "上田綾世", role: "MF/FW", number: 18, comment: "オランダを制した日本のエース", image: "./images/ueda.jpg" },
+        { name: "伊藤純也", role: "MF/FW", number: 14, comment: "右サイドを切り裂く不屈のスピードスター", image: "./images/ito_junya.jpg" },
+        { name: "前田大然", role: "MF/FW", number: 11, comment: "驚異の運動量でチームを助ける韋駄天", image: "./images/maeda.jpg" },
+        { name: "堂安律", role: "MF/FW", number: 10, comment: "大舞台で輝きを放つ変幻自在のレフティー", image: "./images/doan.jpg" },
+        { name: "佐野海舟", role: "MF/FW", number: 24, comment: "中盤を制圧する無尽蔵のボールハンター", image: "./images/sano.jpg" },
+        { name: "鎌田大地", role: "MF/FW", number: 15, comment: "攻守のリズムを操るインテリジェントな司令塔", image: "./images/kamada.jpg" },
+        { name : "中村敬斗", role: "MF/FW", number: 13, comment: "ゴールを量産する左サイドの狙撃手", image: "./images/nakamura.jpg" },
+        { name: "冨安健洋", role: "DF", number: 22, comment: "世界基準を知る守備のマルチロール", image: "./images/tomiyasu.jpg" },
+        { name: "谷口彰悟", role: "DF", number: 3, comment: "最終ラインを束ねる統率者", image: "./images/taniguchi.jpg" },
+        { name: "伊藤洋輝", role: "DF", number: 21, comment: "メガクラブで進化を続ける大型レフティー", image: "./images/ito_hiroki.jpg" },
+        { name: "鈴木彩艶", role: "GK", number: 1, comment: "規格外のポテンシャルを誇る若き壁", image: "./images/suzuki.jpg" }
+    ];
+
+    const memberList = document.getElementById("memberList");
+
+    members.forEach((member) => {
+        const card = document.createElement("div");
+        card.className = "bg-gray-900 p-4 rounded-lg shadow-md flex flex-col items-center hover:bg-gray-800";
+        card.innerHTML = `
+            <h2 class="text-white text-xl font-bold mb-2">${member.name}</h2>
+            <p class="text-gray-400 mb-2 font-semibold">${member.role}</p>
+            <p class="text-gray-300 italic">${member.comment}</p>
+            <p class="text-white text-lg">背番号: ${member.number}</p>
+            <img src="${member.image}" alt="${member.name}" class="w-32 h-32 object-cover rounded-full">
+        `;
+        memberList.appendChild(card);
+    });
+
+    const allButton = document.getElementById("all");
+        allButton.addEventListener("click", () => {
+            memberList.innerHTML = "";
+            members.filter((member) => {
+                const card = document.createElement("div");
+                card.className = "bg-gray-900 p-4 rounded-lg shadow-md flex flex-col items-center hover:bg-gray-800";
+                card.innerHTML = `
+                    <h2 class="text-white text-xl font-bold mb-2">${member.name}</h2>
+                    <p class="text-gray-400 mb-2 font-semibold">${member.role}</p>
+                    <p class="text-gray-300 italic">${member.comment}</p>
+                    <p class="text-white text-lg">背番号: ${member.number}</p>
+                    <img src="${member.image}" alt="${member.name}" class="w-32 h-32 object-cover rounded-full">
+                `;
+                memberList.appendChild(card);
+            });
+        });
+    
+    const forwardsButton = document.getElementById("forwards");
+        forwardsButton.addEventListener("click", () => {
+            memberList.innerHTML = "";
+            members.filter((member) => member.role.includes("MF") || member.role.includes("FW"))
+                .forEach((member) => {
+                    const card = document.createElement("div");
+                    card.className = "bg-gray-900 p-4 rounded-lg shadow-md flex flex-col items-center hover:bg-gray-800";
+                    card.innerHTML = `
+                        <h2 class="text-white text-xl font-bold mb-2">${member.name}</h2>
+                        <p class="text-gray-400 mb-2 font-semibold">${member.role}</p>
+                        <p class="text-gray-300 italic">${member.comment}</p>
+                    <p class="text-white text-lg">背番号: ${member.number}</p>
+                    <img src="${member.image}" alt="${member.name}" class="w-32 h-32 object-cover rounded-full">
+                `;
+                memberList.appendChild(card);
+            });
+        });
+    
+    const defendersButton = document.getElementById("defenders");
+        defendersButton.addEventListener("click", () => {
+            memberList.innerHTML = "";
+            members.filter((member) => member.role.includes("DF") || member.role.includes("GK"))
+                .forEach((member) => {
+                    const card = document.createElement("div");
+                    card.className = "bg-gray-900 p-4 rounded-lg shadow-md flex flex-col items-center hover:bg-gray-800";
+                    card.innerHTML = `
+                        <h2 class="text-white text-xl font-bold mb-2">${member.name}</h2>
+                        <p class="text-gray-400 mb-2 font-semibold">${member.role}</p>
+                        <p class="text-gray-300 italic">${member.comment}</p>
+                        <p class="text-white text-lg">背番号: ${member.number}</p>
+                        <img src="${member.image}" alt="${member.name}" class="w-32 h-32 object-cover rounded-full">
+                    `;
+                    memberList.appendChild(card);
+                });
+        });
+
+    const goalkeeperButton = document.getElementById("goalkeeper");
+        goalkeeperButton.addEventListener("click", () => {
+            memberList.innerHTML = "";
+            members.filter((member) => member.role.includes("GK"))
+                .forEach((member) => {
+                    const card = document.createElement("div");
+                    card.className = "bg-gray-900 p-4 rounded-lg shadow-md flex flex-col items-center hover:bg-gray-800";
+                    card.innerHTML = `
+                        <h2 class="text-white text-xl font-bold mb-2">${member.name}</h2>
+                        <p class="text-gray-400 mb-2 font-semibold">${member.role}</p>
+                        <p class="text-gray-300 italic">${member.comment}</p>
+                        <p class="text-white text-lg">背番号: ${member.number}</p>
+                        <img src="${member.image}" alt="${member.name}" class="w-32 h-32 object-cover rounded-full">
+                    `;
+                    memberList.appendChild(card);
+                });
+        });
+
+</script>
+
+</body>
+</html>
